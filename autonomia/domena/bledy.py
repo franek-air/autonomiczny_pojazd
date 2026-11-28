@@ -14,3 +14,6 @@ class BladSterowania(BladAutonomii):
 
 class BladScenariusza(BladAutonomii):
     """Niepoprawne dane scenariusza (np. ujemny rozmiar bloku)"""
+
+class BladPlanowania(BladAutonomii):
+    """Błąd planowania lub siatki zajętości (np. punkt poza mapą)"""
