@@ -74,3 +74,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           files: paczki/*
+                - uses: softprops/action-gh-release@v2
+        with:
+          draft: false
+          files: paczki/*git add .github/workflows/release.yml
