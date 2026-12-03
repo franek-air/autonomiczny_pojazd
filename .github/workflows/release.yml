@@ -1,0 +1,76 @@
+name: Wydanie
+
+# Uruchamia się wyłącznie dla tagów w formacie vX.Y.Z (np. v0.1.0).
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: write
+
+jobs:
+  paczka:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            nazwa: macos-arm64
+            program: autonomia
+            archiwum: tar.gz
+          - os: ubuntu-latest
+            nazwa: linux-x86_64
+            program: autonomia
+            archiwum: tar.gz
+          - os: windows-latest
+            nazwa: windows-x86_64
+            program: autonomia.exe
+            archiwum: zip
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalacja
+        run: pip install -e ".[dev]"
+      - name: Sprawdzenie, czy tag zgadza się z numerem wersji w kodzie
+        run: python -c "import sys, autonomia; sys.exit(0 if 'v' + autonomia.__version__ == '${{ github.ref_name }}' else 1)"
+      - name: Testy
+        run: pytest
+      - name: Budowanie programu
+        run: pyinstaller --onefile --name autonomia run.py
+      - name: Paczka
+        run: |
+          NAZWA="autonomia-${GITHUB_REF_NAME}-${{ matrix.nazwa }}"
+          mkdir "$NAZWA"
+          cp "dist/${{ matrix.program }}" README.md "$NAZWA/"
+          cp -r scenarios "$NAZWA/"
+          if [ "${{ matrix.archiwum }}" = "zip" ]; then
+            7z a "$NAZWA.zip" "$NAZWA"
+            echo "PACZKA=$NAZWA.zip" >> "$GITHUB_ENV"
+          else
+            tar -czf "$NAZWA.tar.gz" "$NAZWA"
+            echo "PACZKA=$NAZWA.tar.gz" >> "$GITHUB_ENV"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paczka-${{ matrix.nazwa }}
+          path: ${{ env.PACZKA }}
+
+  wydanie:
+    needs: paczka
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: paczka-*
+          merge-multiple: true
+          path: paczki
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: paczki/*
