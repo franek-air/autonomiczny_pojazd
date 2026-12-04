@@ -17,3 +17,6 @@ class BladScenariusza(BladAutonomii):
 
 class BladPlanowania(BladAutonomii):
     """Błąd planowania lub siatki zajętości (np. punkt poza mapą)"""
+
+class BrakTrasy(BladPlanowania):
+    """Nie istnieje trasa ze stratu do celu"""
