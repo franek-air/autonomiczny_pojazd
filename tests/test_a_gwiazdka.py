@@ -15,7 +15,7 @@ def _siatka(bloki=(), szerokosc=10, wysokosc=6):
     return SiatkaZajetosci(swiat, rozmiar_komorki=1.0)
 
 
-def test_klasy_abstrakcyjnej_nie_da_sie_utowrzyc():
+def test_klasy_abstrakcyjnej_nie_da_sie_utworzyc():
     with pytest.raises(TypeError):
         Planista()
 
@@ -52,8 +52,9 @@ def test_obejscie_bloku():
     przeszkoda = Prostokat(x=4, y=0, szerokosc=1, wysokosc=5)
     siatka = _siatka(bloki=[przeszkoda])
     trasa = AGwiazdka().zaplanuj(siatka, (0, 0), (9, 0))
+
     assert len(trasa) > 0
-    assert all(not siatka.zajeta(komorka) for komorka in trasa)
+    assert all(not siatka.zajeta(*komorka) for komorka in trasa)
 
 
 def test_brak_drogi_rzuca_wyjatek():
@@ -103,8 +104,5 @@ def test_brak_przecinania_rogow():
     for a, b in zip(trasa, trasa[1:]):
         krok_skosny = a[0] != b[0] and a[1] != b[1]
         if krok_skosny:
-            assert not siatka.zajeta((a[0], b[1]))
-            assert not siatka.zajeta((b[0], a[1]))
-
-
-
+            assert not siatka.zajeta(a[0], b[1])
+            assert not siatka.zajeta(b[0], a[1])
