@@ -32,6 +32,11 @@ def zbuduj_parser():
         help="margines wokół bloków w metrach, czyli promień robota (domyślnie 0.5)",
     )
     parser.add_argument(
+        "--okno",
+        action="store_true",
+        help="pokaż mapę z trasą w oknie graficznym zamiast w terminalu",
+    )
+    parser.add_argument(
         "--wersja", action="version", version=f"autonomia {__version__}"
     )
     return parser
@@ -68,12 +73,19 @@ def main(argv=None):
         siatka, start, cel, trasa = zaplanuj_trase(
             scenariusz, argumenty.komorka, argumenty.margines
         )
+        dlugosc = dlugosc_trasy(trasa, siatka.rozmiar_komorki)
+        print(opisz_scenariusz(scenariusz))
+        print()
+        if not argumenty.okno:
+            print(narysuj_mape(siatka, trasa, start, cel))
+            print()
+        print(f"Długość trasy: {dlugosc:.1f} m")
+        if argumenty.okno:
+            # Import tutaj, żeby tryb tekstowy działał bez uruchamiania pygame.
+            from autonomia.okno.okno import pokaz_okno
+
+            pokaz_okno(scenariusz, siatka, trasa, start, cel, dlugosc)
     except BladAutonomii as blad:
         print(f"Błąd: {blad}", file=sys.stderr)
         return 1
-    print(opisz_scenariusz(scenariusz))
-    print()
-    print(narysuj_mape(siatka, trasa, start, cel))
-    print()
-    print(f"Długość trasy: {dlugosc_trasy(trasa, siatka.rozmiar_komorki):.1f} m")
     return 0
