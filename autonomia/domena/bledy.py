@@ -20,3 +20,6 @@ class BladPlanowania(BladAutonomii):
 
 class BrakTrasy(BladPlanowania):
     """Nie istnieje trasa ze stratu do celu"""
+
+class BladWidoku(BladAutonomii):
+    """Blad widoku graficznego (np. nieznany ksztalt bloku)"""

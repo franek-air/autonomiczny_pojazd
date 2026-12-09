@@ -7,7 +7,7 @@ name = "autonomia"
 dynamic = ["version"]
 description = "Symulator robota magazynowego z kamerą"
 requires-python = ">=3.10"
-dependencies = ["pyyaml>=6"]
+dependencies = ["pyyaml>=6", "pygame>=2.5"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "pyinstaller>=6"]
