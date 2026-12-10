@@ -52,4 +52,14 @@ def test_brak_trasy_zwraca_kod_bledu(capsys, tmp_path):
         encoding="utf-8",
     )
     assert main([str(plik), "--komorka", "1", "--margines", "0"]) == 1
-    assert "Błąd" in capsys.readouterr().err    
+    assert "Błąd" in capsys.readouterr().err
+
+
+def test_flaga_okno_wywoluje_okno(monkeypatch, capsys):
+    wywolania = []
+    monkeypatch.setattr(
+        "autonomia.okno.okno.pokaz_okno", lambda *argumenty: wywolania.append(argumenty)
+    )
+    assert main([str(PRZYKLAD), "--okno"]) == 0
+    assert len(wywolania) == 1
+    assert "Długość trasy" in capsys.readouterr().out
