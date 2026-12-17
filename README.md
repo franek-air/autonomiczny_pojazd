@@ -196,8 +196,7 @@ classDiagram
 
 ## Rejestr użycia LLM
 
-Narzędzie: Claude. Każdy commit z kodem lub treścią od LLM ma w opisie stopkę
-`LLM: Claude; ...`. Wszystko uruchamiałem i sprawdzałem testami oraz ręcznie
+Narzędzie: Claude. Wszystko uruchamiałem i sprawdzałem testami oraz ręcznie
 (terminal i okno).
 
 | Plik / fragment | Narzędzie | Do czego użyto i jak zweryfikowano |
