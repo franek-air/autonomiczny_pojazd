@@ -212,5 +212,6 @@ Narzędzie: Claude. Wszystko uruchamiałem i sprawdzałem testami oraz ręcznie
 | Wersja | Zakres | Status |
 |---|---|---|
 | v0.1.0 | wczytywanie scenariusza, siatka zajętości, planowanie trasy A*, widok tekstowy i okno | gotowe |
+| v0.1.1 | to samo co v0.1.0, zbudowane ponownie przez pipeline (wydanie dla prowadzącego) | gotowe |
 | v0.2.0 | model robota, regulatory z jawnym gazem i hamulcem, jazda po trasie, czerwone przeszkody wykrywane przy zetknięciu, nadzorca (automat stanów) | planowane |
 | v1.0.0 | kamera i wykrywanie przeszkód z odległości, droga hamowania, skanowanie, rejestrator, dokumentacja końcowa | planowane |
