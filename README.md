@@ -194,23 +194,19 @@ classDiagram
 
 ## Rejestr użycia LLM
 
+## Rejestr użycia LLM
+
 Narzędzie: Claude. Każdy commit z kodem lub treścią od LLM ma w opisie stopkę
-`LLM: Claude; ...`. Wszystkie testy uruchamiałem lokalnie, a program ręcznie
+`LLM: Claude; ...`. Wszystko uruchamiałem i sprawdzałem testami oraz ręcznie
 (terminal i okno).
 
 | Plik / fragment | Narzędzie | Do czego użyto i jak zweryfikowano |
 |---|---|---|
-| `.gitignore`, `pyproject.toml` | Claude | zawartość podana przez Claude i wklejona bez zmian (zależności dopisane według instrukcji); sprawdzone instalacją i uruchomieniem testów |
-| `domena/bledy.py` | Claude | hierarchia i pierwsze wyjątki podane przez Claude; pozostałe wyjątki napisałem samodzielnie |
-| `domena/sterowanie.py`, `test_sterowanie.py` | Claude | zakres testów i szkielet klasy podane przez Claude; testy, walidację i `__repr__` napisałem samodzielnie; docstring i test `__repr__` wygenerowane (docstring lekko zmieniłem) |
-| `domena/ksztalty.py` (`Ksztalt`, `Prostokat`, `Okrag`), `test_ksztalty.py` | Claude | szkielety, wskazówki i docstringi od Claude; klasy i testy napisałem samodzielnie; Claude wskazał błąd w `zawiera_punkt` (porównanie osi y), poprawiłem go i dopisałem test |
-| `domena/swiat.py` | Claude | szkielet, wskazówki i docstring od Claude; metody napisałem samodzielnie; Claude wskazał błędy w `dodaj_blok` (porównanie krotek, priorytet `not`, `append` na krotce), poprawiłem je |
-| `test_swiat.py`, `test_siatka.py`, `test_scenariusz.py`, `test_wczytywanie.py` | Claude | testy wygenerowane przez Claude, wklejone bez zmian; sprawdzone uruchomieniem |
-| `test_a_gwiazdka.py` | Claude | zakres przypadków i test wzorcowy podane przez Claude; resztę napisałem samodzielnie; Claude poprawił wywołania `zajeta` i literówkę |
-| `domena/scenariusz.py`, `wczytywanie.py`, `planowanie/siatka.py`, `planowanie/planista.py`, `planowanie/a_gwiazdka.py`, `planowanie/trasa.py` | Claude | kod i docstringi wygenerowane i wklejone bez zmian; zweryfikowane testami jednostkowymi i uruchomieniem na scenariuszu `magazyn_01` |
-| `cli.py`, `widok_tekstowy.py`, `okno/*`, `test_cli.py`, `test_trasa.py`, `test_widok_*.py`, `test_skala.py` | Claude | kod i testy wygenerowane i wklejone bez zmian; sprawdzone testami oraz ręcznie (terminal, okno pygame) |
-| `.github/workflows/*.yml`, `run.py`, `__main__.py` | Claude | pliki wygenerowane; błędy składni z wklejenia poprawiłem samodzielnie; sprawdzone próbnym wydaniem i budowaniem paczki |
-| `README.md` | Claude | treść wygenerowana, sprawdziłem jej zgodność z kodem |
+| wczytywanie scenariusza z YAML (`wczytywanie.py`, `domena/scenariusz.py`) | Claude | kod wygenerowany i wklejony bez zmian; sprawdzony testami i uruchomieniem na `magazyn_01` |
+| planowanie trasy A* (`planowanie/a_gwiazdka.py`, `planista.py`, `siatka.py`, `trasa.py`) | Claude | kod wygenerowany i wklejony bez zmian; testy A* napisałem samodzielnie według listy przypadków od Claude |
+| interfejs i widok (`cli.py`, `widok_tekstowy.py`, `okno/`) oraz ich testy | Claude | kod i testy wygenerowane i wklejone bez zmian; sprawdzone testami i ręcznie |
+| CI/CD i konfiguracja (`.github/workflows/`, `run.py`, `pyproject.toml`, `.gitignore`) | Claude | pliki wygenerowane; błędy składni z wklejenia poprawiłem sam; sprawdzone próbnym wydaniem |
+| `README.md` | Claude | treść wygenerowana; sprawdziłem jej zgodność z kodem |
 
 ## Plan wydań
 
